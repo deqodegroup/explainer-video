@@ -1,9 +1,7 @@
 # Audio, Neural TTS & `-14 LUFS` Sound Design Guide
 
 ## 1. Voiceover Options
-1. **Built-in Free Neural TTS (`core/audio/tts_align.py`)**:
-   - Uses `edge-tts` (`en-US-ChristopherNeural`, `en-US-AriaNeural`, `zh-CN-YunxiNeural`, `zh-CN-XiaoxiaoNeural`) with word-boundary timestamp extraction to output `48kHz` stereo WAV + aligned `captions.json` + `.srt`.
-   - Automatically falls back to offline local synthesis (`say` on macOS or WPM-paced silent timing cues) when offline.
+1. **Local previews**: macOS say or silent timing elsewhere. Supply recorded narration for final delivery. Only with explicit approval for the script, install edge-tts separately and pass --edge to tts_align.py to send text to Microsoft.
 2. **Bring Your Own Voiceover**:
    - Pass any recorded `.wav` or `.mp3` directly to `mix_master.py --voice <path>`.
 

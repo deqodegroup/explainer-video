@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
 explainer-video · core/audio/tts_align.py
-Free Neural TTS & Word/Sentence Timestamp Alignment:
-1. Primary: edge-tts (zero API key, neural English & Chinese voices + exact boundary cues -> captions.json + .srt).
-2. Offline Fallback: macOS `say` + FFmpeg (guarantees local offline tests & previews always succeed).
+Local preview by default (macOS say or silent timing track).
+Only explicit --edge sends narration to Microsoft via optional edge-tts.
 """
 
 import argparse
@@ -151,7 +150,7 @@ def fallback_offline_tts(text: str, out_wav: str, lang: str) -> tuple:
     return dur, cues
 
 
-def generate_voiceover(text: str, out_wav: str, out_json: str = None, out_srt: str = None, lang: str = "en", voice: str = None, rate: str = "+0%", force_offline: bool = False) -> dict:
+def generate_voiceover(text: str, out_wav: str, out_json: str = None, out_srt: str = None, lang: str = "en", voice: str = None, rate: str = "+0%", force_offline: bool = False, *, use_edge: bool = False) -> dict:
     chosen_voice = voice or DEFAULT_VOICES.get(lang, DEFAULT_VOICES["en"])
     os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
 
@@ -159,7 +158,7 @@ def generate_voiceover(text: str, out_wav: str, out_json: str = None, out_srt: s
     cues = []
     words = []
 
-    if not force_offline:
+    if use_edge and not force_offline:
         with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
             tmp_mp3 = tf.name
         try:
@@ -172,14 +171,15 @@ def generate_voiceover(text: str, out_wav: str, out_json: str = None, out_srt: s
                 cues = group_words_to_cues(words) if words else sentences
             else:
                 raise RuntimeError("Empty edge-tts stream")
-        except Exception:
-            engine_used = "offline-fallback"
-            dur, cues = fallback_offline_tts(text, out_wav, lang)
         finally:
             if os.path.exists(tmp_mp3):
                 os.unlink(tmp_mp3)
     else:
-        engine_used = "offline-fallback"
+        engine_used = "say" if platform.system() == "Darwin" and shutil.which("say") else "silent-preview"
+        chosen_voice = ("Tingting" if lang.startswith("zh") else "Samantha") if engine_used == "say" else None
+        if engine_used == "silent-preview":
+            import sys
+            print("Silent timing preview only. Supply narration before delivery.", file=sys.stderr)
         dur, cues = fallback_offline_tts(text, out_wav, lang)
 
     payload = {
@@ -204,7 +204,9 @@ def main():
     p.add_argument("--lang", default="en", help="Language preset: en, en-female, zh, zh-female")
     p.add_argument("--voice", default=None, help="Explicit edge-tts voice name")
     p.add_argument("--rate", default="+0%", help="Speech rate adjustment, e.g. +5%%")
-    p.add_argument("--offline", action="store_true", help="Force local offline TTS fallback")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--edge", action="store_true", help="Send script to Microsoft via separately installed edge-tts")
+    mode.add_argument("--offline", action="store_true", help="Force local offline TTS fallback")
     p.add_argument("--out-wav", required=True, help="Output 48kHz stereo WAV path")
     p.add_argument("--out-json", default=None, help="Output aligned captions JSON path")
     p.add_argument("--out-srt", default=None, help="Output SRT subtitle path")
@@ -226,6 +228,7 @@ def main():
         voice=args.voice,
         rate=args.rate,
         force_offline=args.offline,
+        use_edge=args.edge,
     )
     print(json.dumps({"ok": True, "engine": res["engine"], "duration": res["duration"], "cues": len(res["cues"])}))
 

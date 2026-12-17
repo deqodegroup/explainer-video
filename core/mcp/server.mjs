@@ -98,7 +98,7 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        styleId: { type: "string", description: "Style folder slug, e.g., 'vox-halftone' or 'kurzgesagt-cosmos'" },
+        styleId: { type: "string", pattern: "^[a-z0-9-]+$", description: "Style folder slug, e.g., 'vox-halftone' or 'kurzgesagt-cosmos'" },
       },
       required: ["styleId"],
     },
@@ -250,7 +250,10 @@ function handleRequest(msg) {
     }
 
     if (toolName === "get_style_spec") {
-      const slug = String(args.styleId || "").trim();
+      const slug = args.styleId;
+      if (typeof slug !== "string" || !/^[a-z0-9-]+$/.test(slug)) {
+        return { jsonrpc: "2.0", id, error: { code: -32602, message: "Invalid styleId" } };
+      }
       const styleDir = path.join(REPO_ROOT, "styles", slug);
       const mdPath = path.join(styleDir, "STYLE.md");
       const jsonPath = path.join(styleDir, "style.json");

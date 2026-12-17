@@ -79,23 +79,14 @@ export function startStaticServer({ rootDir = REPO_ROOT, extraMount = null, port
       const parsed = new URL(req.url || "/", `http://${host}`);
       let pathname = decodeURIComponent(parsed.pathname);
 
-      let targetPath = null;
-      if (extraMount && pathname.startsWith("/external/")) {
-        const rel = pathname.slice("/external/".length);
-        targetPath = path.resolve(extraMount, rel);
-        if (!targetPath.startsWith(path.resolve(extraMount))) {
-          res.writeHead(403);
-          res.end("Forbidden");
-          return;
-        }
-      } else {
-        const rel = pathname.replace(/^\/+/, "");
-        targetPath = path.resolve(rootDir, rel);
-        if (!targetPath.startsWith(path.resolve(rootDir))) {
-          res.writeHead(403);
-          res.end("Forbidden");
-          return;
-        }
+      const external = extraMount && pathname.startsWith("/external/");
+      const root = fs.realpathSync(external ? extraMount : rootDir);
+      const rel = external ? pathname.slice("/external/".length) : pathname.replace(/^\/+/, "");
+      let targetPath = path.resolve(root, rel);
+      const inside = candidate => candidate.startsWith(root + path.sep);
+      if (targetPath !== root && !inside(targetPath)) {
+        res.writeHead(403);
+        return res.end("Forbidden");
       }
 
       if (fs.existsSync(targetPath) && fs.statSync(targetPath).isDirectory()) {
@@ -116,17 +107,21 @@ export function startStaticServer({ rootDir = REPO_ROOT, extraMount = null, port
         return;
       }
 
+      targetPath = fs.realpathSync(targetPath);
+      if (!inside(targetPath)) {
+        res.writeHead(403);
+        return res.end("Forbidden");
+      }
       const ext = path.extname(targetPath).toLowerCase();
       const mime = MIME_TYPES[ext] || "application/octet-stream";
       res.writeHead(200, {
         "Content-Type": mime,
         "Cache-Control": "no-store",
-        "Access-Control-Allow-Origin": "*",
       });
       fs.createReadStream(targetPath).pipe(res);
     } catch (err) {
       res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end(String(err));
+      res.end("Internal Server Error");
     }
   });
 
