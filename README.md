@@ -135,83 +135,21 @@ The signature 3D & motion aesthetics behind YouTube's biggest faceless and expla
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### Sponsors · [Support this project ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>Realistic footage, AI presenters or product ads? Drop in a reference or idea: top AI video models, one subscription, consistent characters.</p><p>Cutting Room auto-edits captions and sound in minutes on Web, mobile, or Claude Code / Codex via MCP — with 1080p video from $0.033/s.</p><p>🔥 <strong>Advanced annual 79% off for a limited time — under $1.40/day, unlimited popular models for new members.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">Unlock Unlimited + 79% Off&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
-<a id="quick-start"></a>
-
 ## Quick Start
 
-Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.
-
-### 1. Install via your coding agent
-
-Send this single prompt to your agent:
-
-```text
-Help me install https://github.com/doorlessai/explainer-video — clone it, run npm install, connect skills/explainer-video, and read SKILL.md.
-```
-
-Or install in one command via [skills.sh](https://skills.sh):
+Use a fresh directory with Node, Python in a virtual environment and FFmpeg available. This fork pins the runtime separately from these instructions. Review upstream changes manually before updating the pin. Never auto-sync.
 
 ```bash
-npx skills add doorlessai/explainer-video
-```
-
-### 2. Describe the film you want
-
-**YouTube 3D & Animation Explainer:**
-
-```text
-Using explainer-video, create a 25-second 16:9 film in the wealth-scale-skyscraper style comparing $1M vs $1B in physical height, with narration, captions, Foley, and -14 LUFS 1080p MP4 output.
-```
-
-**Developer Product / Open-Source 3D Launch:**
-
-```text
-Using explainer-video, read the core highlights of my project and direct a 20-second 16:9 3D product launch film in the saas-spatial-tour or macbook-3d-showcase style, export 1080p MP4.
-```
-
-<details>
-<summary><b>Manual CLI setup (Antigravity / Claude Code / Codex / Cursor)</b></summary>
-
-```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
-
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
+set -e
+git clone --no-checkout https://github.com/deqodegroup/explainer-video.git explainer-video
 cd explainer-video
-npm install
-
-# Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
-agy plugin install .
-
-# Claude Code
-ln -s "$PWD/skills/explainer-video" ~/.claude/skills/explainer-video
-
-# OpenAI Codex / Cursor
-ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
+git checkout --detach c1ae8d496b1df97735478e79cf247a9d50b8a4dd
+export EXPLAINER_ROOT="$PWD"
+npm ci
+python -m pip install -r requirements.txt
 ```
 
-</details>
-
----
-
-<a id="styles"></a>
+Use recorded narration for final delivery. Windows and Linux generate silent timing previews by default. Only use the optional --edge flag with explicit approval to send the script to Microsoft.
 
 ## Full Catalog — 132 Styles Across 8 Collections
 
@@ -1294,7 +1232,7 @@ Every template natively reframes for **`16:9`** and **`9:16`** — click any col
 <details open>
 <summary><b>Is this really 100% free with $0 image/video API cost?</b></summary>
 
-Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + free neural `edge-tts`, so **rendering 1080p videos costs $0 in third-party image or video API bills**.
+Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + local preview timing, so **rendering 1080p videos costs $0 in third-party image or video API bills**.
 
 </details>
 

@@ -16,7 +16,18 @@ Use neutral descriptive style labels in client work. Keep channel names and styl
 ## 5-Step Custom Production Workflow
 
 ### Step 1 · Resolve Engine Root, Pick Style & Aspect Ratio
-1. Use only the reviewed DEQODE checkout as `EXPLAINER_ROOT`. Never sync, pull, or update from upstream automatically. If missing, stop and request a reviewed install.
+1. Use only the reviewed DEQODE checkout as `EXPLAINER_ROOT`. Never sync, pull, or update from upstream automatically. For a fresh install in an empty workspace use the pinned engine below. For existing installs verify `git rev-parse HEAD` against the pin and stop on mismatch. Keep this skill as the installation reference.
+
+```bash
+set -e
+git clone --no-checkout https://github.com/deqodegroup/explainer-video.git explainer-video
+cd explainer-video
+git checkout --detach c1ae8d496b1df97735478e79cf247a9d50b8a4dd
+export EXPLAINER_ROOT="$PWD"
+npm ci
+python -m pip install -r requirements.txt
+```
+
 2. Read [references/style-catalog.md](references/style-catalog.md) or `$EXPLAINER_ROOT/styles/INDEX.md` (or call `open_explainer_studio` / `list_explainer_styles` in Google Antigravity to open the interactive **Explainer Studio** side pane).
 3. Use the requested style or match the topic to one of **132 templates across 8 categories**. Choose from **100+ YouTube 3D & animation styles** and **32 developer launch, CLI and Shorts templates**. Read `$EXPLAINER_ROOT/styles/<style-id>/STYLE.md` and inspect `$EXPLAINER_ROOT/styles/<style-id>/demo/index.html` as your visual quality bar.
 4. Confirm target aspect ratio:
