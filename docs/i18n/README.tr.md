@@ -135,40 +135,22 @@ Milyonlarca aboneli YouTube kanallarının imza 3D ve hareketli grafik estetiği
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### Sponsorlar · [Bu projeyi destekleyin ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>Gerçekçi görüntüler, yapay zekâ sunucular veya ürün reklamları mı lazım? Bir referans ya da fikir bırakın: en iyi yapay zekâ video modelleri tek abonelikte, tutarlı karakterlerle Renoise AI’da.</p><p>Cutting Room altyazı ve sesi web, mobil veya MCP ile Claude Code / Codex üzerinde dakikalar içinde otomatik kurgular — 1080p video saniyesi 0,033 $’dan başlar.</p><p>🔥 <strong>Advanced yıllık planda sınırlı süre %79 indirim — günde 1,40 $’ın altında, yeni üyelere popüler modellerde sınırsız üretim.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">Sınırsız Üretim + %79 İndirimi Aç&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## Hızlı Başlangıç
 
-Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.
 
 ### 1. Kodlama ajanınızla kurun
 
-Bu mesajı ajanınıza gönderin:
-
-```text
-https://github.com/doorlessai/explainer-video deposunu klonla, npm install çalıştır, skills/explainer-video bağla ve SKILL.md dosyasını oku.
-```
-
-Veya [skills.sh](https://skills.sh) ile tek komutla kurun:
-
 ```bash
-npx skills add doorlessai/explainer-video
+set -e
+git clone --no-checkout https://github.com/deqodegroup/explainer-video.git explainer-video
+cd explainer-video
+git checkout --detach refs/tags/deqode-v1
+git diff --quiet refs/tags/deqode-v1 HEAD -- core styles package.json package-lock.json requirements.txt
+export EXPLAINER_ROOT="$PWD"
+npm ci
+python -m pip install -r requirements.txt
 ```
 
 ### 2. İstediğiniz videoyu tarif edin
@@ -189,14 +171,6 @@ explainer-video ile projemin öne çıkan özelliklerini inceleyip saas-spatial-
 <summary><b>Manual CLI setup (Antigravity / Claude Code / Codex / Cursor)</b></summary>
 
 ```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
-
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
-
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 
@@ -1294,7 +1268,7 @@ Tüm şablonlar **`16:9`** ve **`9:16`** formatlarını doğal destekler — ön
 <details open>
 <summary><b>Is this really 100% free with $0 image/video API cost?</b></summary>
 
-Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + free neural `edge-tts`, so **rendering 1080p videos costs $0 in third-party image or video API bills**.
+Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + local previews (Microsoft `edge-tts` requires explicit `--edge` consent), so **rendering 1080p videos costs $0 in third-party image or video API bills**.
 
 </details>
 

@@ -135,40 +135,22 @@ Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education 등의 스타일�
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### 스폰서 · [이 프로젝트 후원하기 ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>실사 영상, AI 아바타 토킹 영상이나 제품 광고가 필요하신가요? 참고 영상이나 아이디어를 Renoise AI에 넣으면 하나의 구독으로 글로벌 최상위 AI 영상 모델을 호출하고, 롱테이크 원샷과 일관된 캐릭터를 생성합니다.</p><p>Cutting Room이 호흡 컷 편집, 자막과 효과음을 몇 분 만에 자동 완성합니다. 웹·모바일 및 Claude Code / Codex(MCP)를 지원하며 1080p 영상은 초당 $0.033부터 시작합니다.</p><p>🔥 <strong>Advanced 연간 플랜 기간 한정 79% 할인 — 하루 $1.40 미만, 신규 회원 인기 모델 무제한 생성.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">무제한 생성 + 79% 할인 받기&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## 빠른 시작
 
-Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.
 
 ### 1. 코딩 에이전트로 설치
 
-아래 메시지를 에이전트에게 전송하세요:
-
-```text
-https://github.com/doorlessai/explainer-video 저장소를 클론하고 npm install 실행 후 skills/explainer-video/SKILL.md 를 읽어줘.
-```
-
-또는 [skills.sh](https://skills.sh)로 명령어 한 줄 설치:
-
 ```bash
-npx skills add doorlessai/explainer-video
+set -e
+git clone --no-checkout https://github.com/deqodegroup/explainer-video.git explainer-video
+cd explainer-video
+git checkout --detach refs/tags/deqode-v1
+git diff --quiet refs/tags/deqode-v1 HEAD -- core styles package.json package-lock.json requirements.txt
+export EXPLAINER_ROOT="$PWD"
+npm ci
+python -m pip install -r requirements.txt
 ```
 
 ### 2. 원하는 영상을 자연어로 설명
@@ -189,14 +171,6 @@ explainer-video로 내 프로젝트의 핵심 특징을 읽고 saas-spatial-tour
 <summary><b>Manual CLI setup (Antigravity / Claude Code / Codex / Cursor)</b></summary>
 
 ```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
-
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
-
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 
@@ -1294,7 +1268,7 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 <details open>
 <summary><b>Is this really 100% free with $0 image/video API cost?</b></summary>
 
-Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + free neural `edge-tts`, so **rendering 1080p videos costs $0 in third-party image or video API bills**.
+Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + local previews (Microsoft `edge-tts` requires explicit `--edge` consent), so **rendering 1080p videos costs $0 in third-party image or video API bills**.
 
 </details>
 

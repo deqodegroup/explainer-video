@@ -416,8 +416,6 @@ export const README_PACKS = {
     quickIntro: "Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.",
     step1Title: "### 1. Install via your coding agent",
     step1Desc: "Send this single prompt to your agent:",
-    installPrompt: `Help me install https://github.com/doorlessai/explainer-video — clone it, run npm install, connect skills/explainer-video, and read SKILL.md.`,
-    skillsShDesc: "Or install in one command via [skills.sh](https://skills.sh):",
     step2Title: "### 2. Describe the film you want",
     promptYoutubeLabel: "YouTube 3D & Animation Explainer:",
     createPrompt: `Using explainer-video, create a 25-second 16:9 film in the wealth-scale-skyscraper style comparing $1M vs $1B in physical height, with narration, captions, Foley, and -14 LUFS 1080p MP4 output.`,
@@ -430,7 +428,7 @@ export const README_PACKS = {
     faqs: [
       [
         "Is this really 100% free with $0 image/video API cost?",
-        "Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + free neural `edge-tts`, so **rendering 1080p videos costs $0 in third-party image or video API bills**."
+        "Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + local previews (Microsoft `edge-tts` requires explicit `--edge` consent), so **rendering 1080p videos costs $0 in third-party image or video API bills**."
       ],
       [
         "How does it compare to AI video models (Sora/Runway) or Remotion/Manim?",
@@ -488,8 +486,6 @@ export const README_PACKS = {
     quickIntro: "原生适配 **Claude Code**、**OpenAI Codex**、**Google Antigravity** 与 **Cursor**，无需配置任何付费生图或生视频 API Key。",
     step1Title: "### 1. 发一句话交给编程 Agent 安装",
     step1Desc: "复制以下内容直接发给你的 AI 助手：",
-    installPrompt: `帮我安装 https://github.com/doorlessai/explainer-video ，克隆仓库并执行 npm install，挂载 skills/explainer-video 后读取 SKILL.md。`,
-    skillsShDesc: "或通过 [skills.sh](https://skills.sh) 在终端一行命令安装：",
     step2Title: "### 2. 用自然语言描述你要拍的短片",
     promptYoutubeLabel: "场景 A · 油管爆款 3D / 动画科普短片：",
     createPrompt: `用 explainer-video 的 wealth-scale-skyscraper（百万与十亿美元三维高塔）风格做一条 25 秒 16:9 短片，直观对比 100 万与 10 亿美元的物理高度差，包含旁白、同步字幕与拟音混音，导出 1080p MP4。`,
@@ -562,8 +558,6 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## クイックスタート",
     step1Title: "### 1. AI エージェント経由で導入",
     step1Desc: "以下の1文をエージェントに送信：",
-    installPrompt: `https://github.com/doorlessai/explainer-video をクローンして npm install を実行し、skills/explainer-video/SKILL.md を読み込んでください。`,
-    skillsShDesc: "または [skills.sh](https://skills.sh) で1行インストール：",
     step2Title: "### 2. 作りたい映像を自然言語で指示",
     promptYoutubeLabel: "YouTube 3D・アニメーション解説動画：",
     createPrompt: `explainer-video の wealth-scale-skyscraper スタイルで、100万ドルと10億ドルの高さを3Dで比較する25秒の 16:9 解説動画を作成し、ナレーション・字幕・効果音付き 1080p MP4 で書き出してください。`,
@@ -601,8 +595,6 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## 빠른 시작",
     step1Title: "### 1. 코딩 에이전트로 설치",
     step1Desc: "아래 메시지를 에이전트에게 전송하세요:",
-    installPrompt: `https://github.com/doorlessai/explainer-video 저장소를 클론하고 npm install 실행 후 skills/explainer-video/SKILL.md 를 읽어줘.`,
-    skillsShDesc: "또는 [skills.sh](https://skills.sh)로 명령어 한 줄 설치:",
     step2Title: "### 2. 원하는 영상을 자연어로 설명",
     promptYoutubeLabel: "YouTube 3D · 애니메이션 해설 영상:",
     createPrompt: `explainer-video의 wealth-scale-skyscraper 스타일로 100만 달러와 10억 달러의 물리적 높이를 비교하는 25초 16:9 영상을 내레이션, 자막, 효과음과 함께 1080p MP4로 제작해 줘.`,
@@ -634,8 +626,6 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Démarrage Rapide",
     step1Title: "### 1. Installer via votre agent de code",
     step1Desc: "Envoyez ce message à votre agent :",
-    installPrompt: `Installe https://github.com/doorlessai/explainer-video : clone le dépôt, lance npm install, connecte skills/explainer-video et lis SKILL.md.`,
-    skillsShDesc: "Ou installez en une commande via [skills.sh](https://skills.sh) :",
     step2Title: "### 2. Décrivez votre film simplement",
     promptYoutubeLabel: "Vidéo explicative YouTube 3D & animation :",
     createPrompt: `Avec explainer-video, crée un film 16:9 de 25 secondes dans le style wealth-scale-skyscraper comparant 1 M$ et 1 Md$ en hauteur physique, avec voix off, sous-titres et export MP4 1080p.`,
@@ -667,8 +657,6 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Início Rápido",
     step1Title: "### 1. Instalar pelo agente de IA",
     step1Desc: "Envie esta mensagem ao seu agente:",
-    installPrompt: `Instale https://github.com/doorlessai/explainer-video : clone o repositório, rode npm install, conecte skills/explainer-video e leia SKILL.md.`,
-    skillsShDesc: "Ou instale em um comando via [skills.sh](https://skills.sh):",
     step2Title: "### 2. Descreva o vídeo em linguagem natural",
     promptYoutubeLabel: "Vídeo explicativo 3D e animação estilo YouTube:",
     createPrompt: `Usando explainer-video, crie um vídeo 16:9 de 25 segundos no estilo wealth-scale-skyscraper comparando US$ 1 milhão e US$ 1 bilhão em altura física, com narração, legendas e saída MP4 1080p.`,
@@ -700,8 +688,6 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Hızlı Başlangıç",
     step1Title: "### 1. Kodlama ajanınızla kurun",
     step1Desc: "Bu mesajı ajanınıza gönderin:",
-    installPrompt: `https://github.com/doorlessai/explainer-video deposunu klonla, npm install çalıştır, skills/explainer-video bağla ve SKILL.md dosyasını oku.`,
-    skillsShDesc: "Veya [skills.sh](https://skills.sh) ile tek komutla kurun:",
     step2Title: "### 2. İstediğiniz videoyu tarif edin",
     promptYoutubeLabel: "YouTube 3D ve Animasyon Açıklayıcı Video:",
     createPrompt: `explainer-video ile wealth-scale-skyscraper stilinde 1 milyon dolar ile 1 milyar doları fiziksel yükseklikle karşılaştıran 25 saniyelik 16:9 seslendirmeli ve altyazılı 1080p MP4 video oluştur.`,
@@ -733,8 +719,6 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Panduan Cepat",
     step1Title: "### 1. Instal melalui agen AI Anda",
     step1Desc: "Kirim pesan ini ke agen Anda:",
-    installPrompt: `Instal https://github.com/doorlessai/explainer-video — clone repo, jalankan npm install, hubungkan skills/explainer-video, lalu baca SKILL.md.`,
-    skillsShDesc: "Atau instal dalam satu perintah melalui [skills.sh](https://skills.sh):",
     step2Title: "### 2. Jelaskan video yang Anda inginkan",
     promptYoutubeLabel: "Video Explainer 3D & Animasi YouTube:",
     createPrompt: `Gunakan explainer-video untuk membuat video 16:9 berdurasi 25 detik dengan gaya wealth-scale-skyscraper yang membandingkan tinggi fisik $1 juta vs $1 miliar lengkap dengan narasi, takarir, dan output MP4 1080p.`,
@@ -766,8 +750,6 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Inicio Rápido",
     step1Title: "### 1. Instalar con tu agente de código",
     step1Desc: "Envía este mensaje a tu agente:",
-    installPrompt: `Instala https://github.com/doorlessai/explainer-video : clona el repositorio, ejecuta npm install, conecta skills/explainer-video y lee SKILL.md.`,
-    skillsShDesc: "O instala en un solo comando con [skills.sh](https://skills.sh):",
     step2Title: "### 2. Describe tu video en lenguaje natural",
     promptYoutubeLabel: "Video explicativo 3D y animación estilo YouTube:",
     createPrompt: `Usando explainer-video, crea un video 16:9 de 25 segundos en el estilo wealth-scale-skyscraper comparando $1M vs $1B en altura física, con narración, subtítulos y salida MP4 1080p.`,
@@ -790,58 +772,4 @@ const EXTRA_README_LOCALES = {
 
 for (const [loc, over] of Object.entries(EXTRA_README_LOCALES)) {
   README_PACKS[loc] = { ...README_PACKS.en, ...over };
-}
-
-const RENOISE_EXPLAINER_URL_HTML = "https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612";
-
-const SPONSOR_PACKS = {
-  en: {
-    sponsorHeading: "Sponsors",
-    sponsorSupportCta: "Support this project ↗",
-    sponsorRenoiseHtml: `<p>Realistic footage, AI presenters or product ads? Drop in a reference or idea: top AI video models, one subscription, consistent characters.</p><p>Cutting Room auto-edits captions and sound in minutes on Web, mobile, or Claude Code / Codex via MCP — with 1080p video from $0.033/s.</p><p>🔥 <strong>Advanced annual 79% off for a limited time — under $1.40/day, unlimited popular models for new members.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Unlock Unlimited + 79% Off&nbsp;→</a></p>`,
-  },
-  "zh-CN": {
-    sponsorHeading: "项目赞助",
-    sponsorSupportCta: "支持本项目 ↗",
-    sponsorRenoiseHtml: `<p>想要真人实拍感画面、数字人口播或带货短片？把参考视频或需求丢给 Renoise AI，一个订阅调遍全球顶流视频大模型，超长单镜一次生成，角色全程一致。</p><p>Cutting Room 自动剪气口、配字幕音效，几小时的活几分钟搞定；网页、App 及 Claude Code、Codex（MCP）都能直接做，1080p 视频低至 ¥0.22/秒。</p><p>🔥 <strong>Advanced 年付首年限时 2.1 折，每天不到 ¥10，新会员热门模型不限量生成。</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">解锁无限生成 + 2.1 折&nbsp;→</a></p>`,
-  },
-  ja: {
-    sponsorHeading: "スポンサー",
-    sponsorSupportCta: "このプロジェクトを支援する ↗",
-    sponsorRenoiseHtml: `<p>実写風映像、AIプレゼンター、商品広告が必要ですか？参考動画やアイデアを Renoise AI に入れるだけで、世界の主要動画AIモデルを1つの契約で利用でき、長尺ワンカットも一貫したキャラクターで生成できます。</p><p>Cutting Room が無音カット・字幕・効果音を数分で自動編集。Web・アプリ・Claude Code / Codex（MCP）に対応し、1080p 動画は秒単価 $0.033〜。</p><p>🔥 <strong>Advanced 年間プランが期間限定 79% OFF — 1日 $1.40 未満、新規会員は人気モデルが無制限生成。</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">無制限生成 + 79% OFF を解除&nbsp;→</a></p>`,
-  },
-  ko: {
-    sponsorHeading: "스폰서",
-    sponsorSupportCta: "이 프로젝트 후원하기 ↗",
-    sponsorRenoiseHtml: `<p>실사 영상, AI 아바타 토킹 영상이나 제품 광고가 필요하신가요? 참고 영상이나 아이디어를 Renoise AI에 넣으면 하나의 구독으로 글로벌 최상위 AI 영상 모델을 호출하고, 롱테이크 원샷과 일관된 캐릭터를 생성합니다.</p><p>Cutting Room이 호흡 컷 편집, 자막과 효과음을 몇 분 만에 자동 완성합니다. 웹·모바일 및 Claude Code / Codex(MCP)를 지원하며 1080p 영상은 초당 $0.033부터 시작합니다.</p><p>🔥 <strong>Advanced 연간 플랜 기간 한정 79% 할인 — 하루 $1.40 미만, 신규 회원 인기 모델 무제한 생성.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">무제한 생성 + 79% 할인 받기&nbsp;→</a></p>`,
-  },
-  fr: {
-    sponsorHeading: "Sponsors",
-    sponsorSupportCta: "Soutenir ce projet ↗",
-    sponsorRenoiseHtml: `<p>Plans réalistes, présentateurs IA ou pubs produit ? Déposez une référence ou une idée dans Renoise AI : les meilleurs modèles vidéo IA dans un seul abonnement, avec des personnages cohérents.</p><p>Cutting Room monte automatiquement les sous-titres et le son en quelques minutes sur le web, mobile ou Claude Code / Codex via MCP — vidéo 1080p dès 0,033 $/s.</p><p>🔥 <strong>Forfait annuel Advanced à -79 % pour une durée limitée — moins de 1,40 $/jour, modèles populaires en illimité pour les nouveaux membres.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Débloquer l’illimité + -79 %&nbsp;→</a></p>`,
-  },
-  "pt-BR": {
-    sponsorHeading: "Patrocinadores",
-    sponsorSupportCta: "Apoie este projeto ↗",
-    sponsorRenoiseHtml: `<p>Cenas realistas, apresentadores de IA ou anúncios de produtos? Envie uma referência ou ideia ao Renoise AI: os melhores modelos de vídeo IA em uma única assinatura, com personagens consistentes.</p><p>O Cutting Room edita legendas e som automaticamente em minutos na web, no celular ou no Claude Code / Codex via MCP — vídeo 1080p a partir de US$ 0,033/s.</p><p>🔥 <strong>Plano anual Advanced com 79% OFF por tempo limitado — menos de US$ 1,40/dia e modelos populares ilimitados para novos membros.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Liberar Ilimitado + 79% OFF&nbsp;→</a></p>`,
-  },
-  tr: {
-    sponsorHeading: "Sponsorlar",
-    sponsorSupportCta: "Bu projeyi destekleyin ↗",
-    sponsorRenoiseHtml: `<p>Gerçekçi görüntüler, yapay zekâ sunucular veya ürün reklamları mı lazım? Bir referans ya da fikir bırakın: en iyi yapay zekâ video modelleri tek abonelikte, tutarlı karakterlerle Renoise AI’da.</p><p>Cutting Room altyazı ve sesi web, mobil veya MCP ile Claude Code / Codex üzerinde dakikalar içinde otomatik kurgular — 1080p video saniyesi 0,033 $’dan başlar.</p><p>🔥 <strong>Advanced yıllık planda sınırlı süre %79 indirim — günde 1,40 $’ın altında, yeni üyelere popüler modellerde sınırsız üretim.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Sınırsız Üretim + %79 İndirimi Aç&nbsp;→</a></p>`,
-  },
-  id: {
-    sponsorHeading: "Sponsor",
-    sponsorSupportCta: "Dukung proyek ini ↗",
-    sponsorRenoiseHtml: `<p>Rekaman realistis, presenter AI, atau iklan produk? Masukkan referensi atau ide ke Renoise AI: model video AI papan atas dalam satu langganan dengan karakter yang konsisten.</p><p>Cutting Room mengedit takarir dan suara secara otomatis dalam hitungan menit di Web, seluler, atau Claude Code / Codex via MCP — video 1080p mulai $0,033/detik.</p><p>🔥 <strong>Paket tahunan Advanced diskon 79% untuk waktu terbatas — di bawah $1,40/hari, model populer tanpa batas untuk anggota baru.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Buka Unlimited + Diskon 79%&nbsp;→</a></p>`,
-  },
-  es: {
-    sponsorHeading: "Patrocinadores",
-    sponsorSupportCta: "Apoya este proyecto ↗",
-    sponsorRenoiseHtml: `<p>¿Metraje realista, presentadores con IA o anuncios de producto? Sube una referencia o idea a Renoise AI: los mejores modelos de video con IA en una sola suscripción y personajes consistentes.</p><p>Cutting Room edita subtítulos y sonido automáticamente en minutos en web, móvil o Claude Code / Codex vía MCP — video 1080p desde $0.033/s.</p><p>🔥 <strong>Plan anual Advanced con 79% de descuento por tiempo limitado — menos de $1.40/día y modelos populares ilimitados para nuevos miembros.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Desbloquear Ilimitado + 79% DTO&nbsp;→</a></p>`,
-  },
-};
-
-for (const [loc, sp] of Object.entries(SPONSOR_PACKS)) {
-  if (README_PACKS[loc]) Object.assign(README_PACKS[loc], sp);
 }

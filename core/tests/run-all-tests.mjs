@@ -149,6 +149,13 @@ async function testMcpServer() {
   }
 }
 
+function checkForkInstructions(content, label) {
+  assert.doesNotMatch(content, /renoise|project-sponsor|utm_source=explainer-video|npx skills add doorlessai/i, label);
+  assert.ok(content.includes("git clone --no-checkout https://github.com/deqodegroup/explainer-video.git"), label);
+  assert.ok(content.includes("git checkout --detach refs/tags/deqode-v1"), label);
+  assert.ok(content.includes("git diff --quiet refs/tags/deqode-v1 HEAD -- core styles package.json package-lock.json requirements.txt"), label);
+}
+
 async function testPluginManifests() {
   console.log("\n[4/8] Antigravity, Claude Code & Cursor Plugin Manifest Checks");
   const allowedTopFields = new Set([
@@ -181,10 +188,7 @@ async function testPluginManifests() {
   const skillSize = fs.statSync(skillMdPath).size;
   assert.ok(skillSize < 24000, `SKILL.md must stay under 24,000 bytes (got ${skillSize})`);
   const skillSrc = fs.readFileSync(skillMdPath, "utf-8");
-  assert.ok(
-    skillSrc.includes("https://renoise.ai/?utm_medium=github&utm_source=explainer-video-chen-202612"),
-    "SKILL.md must include full unshortened Renoise sponsor recommendation URL"
-  );
+  checkForkInstructions(skillSrc, "SKILL.md");
   pass("All plugin manifests, logo paths, and SKILL.md token budget limits passed");
 }
 
@@ -273,6 +277,11 @@ async function testAllStylesReadcheck(styles) {
 }
 
 async function testDocsAndReadmes(styles) {
+  const { buildLocaleReadme } = await import("../scripts/build-readmes.mjs");
+  const { groupByStation } = await import("../scripts/build-catalog.mjs");
+  for (const { code } of LOCALES) {
+    checkForkInstructions(buildLocaleReadme(code, styles, groupByStation(styles)), "generated " + code);
+  }
   console.log("\n[7/8] 9-Language Gallery, SEO Assets & 10-File README Integrity Checks");
   const styleIds = new Set(styles.map((s) => s.id));
   assert.equal(LOCALES.length, 9);
@@ -333,15 +342,8 @@ async function testDocsAndReadmes(styles) {
   for (const readmeName of readmeFiles) {
     const content = fs.readFileSync(path.join(REPO_ROOT, readmeName), "utf-8");
     assert.ok(!content.includes("#gh-dark-mode-only"), `${readmeName} must use <picture> instead of HTML #gh-dark-mode-only`);
-    assert.ok(content.includes("npx skills add doorlessai/explainer-video"), `${readmeName} must include skills.sh install command`);
+    checkForkInstructions(content, readmeName);
     assert.ok(!content.includes("npx github:doorlessai/explainer-video"), `${readmeName} must not display retired npx repo-to-video block`);
-    assert.ok(content.includes('id="sponsor-renoise"'), `${readmeName} must include Renoise sponsor anchor`);
-    assert.equal(
-      (content.match(/https:\/\/renoise\.ai\/\?utm_medium=github&amp;utm_source=explainer-video-chen-202612/g) || []).length,
-      2,
-      `${readmeName} must link both Renoise logo and CTA to full explainer-video UTM URL`
-    );
-    assert.ok(!content.includes("compare.renoise.ai"), `${readmeName} must keep single tracked Renoise CTA without competing compare link`);
     const zh = readmeName.endsWith("README.zh-CN.md");
     const cells = new Map();
     for (const [, cell] of content.matchAll(/<td [^>]*>([\s\S]*?)<\/td>/g)) {

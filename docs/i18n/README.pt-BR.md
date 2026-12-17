@@ -135,40 +135,22 @@ A estética 3D e motion graphics dos maiores canais explicativos do YouTube — 
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### Patrocinadores · [Apoie este projeto ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>Cenas realistas, apresentadores de IA ou anúncios de produtos? Envie uma referência ou ideia ao Renoise AI: os melhores modelos de vídeo IA em uma única assinatura, com personagens consistentes.</p><p>O Cutting Room edita legendas e som automaticamente em minutos na web, no celular ou no Claude Code / Codex via MCP — vídeo 1080p a partir de US$ 0,033/s.</p><p>🔥 <strong>Plano anual Advanced com 79% OFF por tempo limitado — menos de US$ 1,40/dia e modelos populares ilimitados para novos membros.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">Liberar Ilimitado + 79% OFF&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## Início Rápido
 
-Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.
 
 ### 1. Instalar pelo agente de IA
 
-Envie esta mensagem ao seu agente:
-
-```text
-Instale https://github.com/doorlessai/explainer-video : clone o repositório, rode npm install, conecte skills/explainer-video e leia SKILL.md.
-```
-
-Ou instale em um comando via [skills.sh](https://skills.sh):
-
 ```bash
-npx skills add doorlessai/explainer-video
+set -e
+git clone --no-checkout https://github.com/deqodegroup/explainer-video.git explainer-video
+cd explainer-video
+git checkout --detach refs/tags/deqode-v1
+git diff --quiet refs/tags/deqode-v1 HEAD -- core styles package.json package-lock.json requirements.txt
+export EXPLAINER_ROOT="$PWD"
+npm ci
+python -m pip install -r requirements.txt
 ```
 
 ### 2. Descreva o vídeo em linguagem natural
@@ -189,14 +171,6 @@ Usando explainer-video, leia os destaques do meu projeto e dirija um vídeo 3D d
 <summary><b>Manual CLI setup (Antigravity / Claude Code / Codex / Cursor)</b></summary>
 
 ```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
-
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
-
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 
@@ -1294,7 +1268,7 @@ Todos os modelos se adaptam nativamente a **`16:9`** e **`9:16`** — clique em 
 <details open>
 <summary><b>Is this really 100% free with $0 image/video API cost?</b></summary>
 
-Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + free neural `edge-tts`, so **rendering 1080p videos costs $0 in third-party image or video API bills**.
+Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + local previews (Microsoft `edge-tts` requires explicit `--edge` consent), so **rendering 1080p videos costs $0 in third-party image or video API bills**.
 
 </details>
 

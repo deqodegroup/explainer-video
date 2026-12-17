@@ -135,40 +135,22 @@
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### 项目赞助 · [支持本项目 ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>想要真人实拍感画面、数字人口播或带货短片？把参考视频或需求丢给 Renoise AI，一个订阅调遍全球顶流视频大模型，超长单镜一次生成，角色全程一致。</p><p>Cutting Room 自动剪气口、配字幕音效，几小时的活几分钟搞定；网页、App 及 Claude Code、Codex（MCP）都能直接做，1080p 视频低至 ¥0.22/秒。</p><p>🔥 <strong>Advanced 年付首年限时 2.1 折，每天不到 ¥10，新会员热门模型不限量生成。</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">解锁无限生成 + 2.1 折&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## 快速上手
 
-原生适配 **Claude Code**、**OpenAI Codex**、**Google Antigravity** 与 **Cursor**，无需配置任何付费生图或生视频 API Key。
 
 ### 1. 发一句话交给编程 Agent 安装
 
-复制以下内容直接发给你的 AI 助手：
-
-```text
-帮我安装 https://github.com/doorlessai/explainer-video ，克隆仓库并执行 npm install，挂载 skills/explainer-video 后读取 SKILL.md。
-```
-
-或通过 [skills.sh](https://skills.sh) 在终端一行命令安装：
-
 ```bash
-npx skills add doorlessai/explainer-video
+set -e
+git clone --no-checkout https://github.com/deqodegroup/explainer-video.git explainer-video
+cd explainer-video
+git checkout --detach refs/tags/deqode-v1
+git diff --quiet refs/tags/deqode-v1 HEAD -- core styles package.json package-lock.json requirements.txt
+export EXPLAINER_ROOT="$PWD"
+npm ci
+python -m pip install -r requirements.txt
 ```
 
 ### 2. 用自然语言描述你要拍的短片
@@ -189,14 +171,6 @@ npx skills add doorlessai/explainer-video
 <summary><b>手动命令行安装（Antigravity / Claude Code / Codex / Cursor）</b></summary>
 
 ```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
-
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
-
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 

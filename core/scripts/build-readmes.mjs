@@ -89,7 +89,7 @@ const README_TOP12_IDS = [
   "wealth-scale-skyscraper",
 ];
 
-function buildLocaleReadme(locale, styles, stations) {
+export function buildLocaleReadme(locale, styles, stations) {
   const pack = README_PACKS[locale] || README_PACKS.en;
   const sitePack = SITE_PACKS[locale] || SITE_PACKS.en;
   const useZhAssets = locale === "zh-CN";
@@ -104,11 +104,6 @@ function buildLocaleReadme(locale, styles, stations) {
     featured.length > 0
       ? `${pack.featuredHeading}\n\n${pack.featuredQuote}\n\n` + buildStyleGrid(featured, locale, galleryUrl, repoRel) + `---\n\n`
       : "";
-
-  const sponsorUrlHtml = "https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612";
-  const sponsorBlock = pack.sponsorRenoiseHtml
-    ? `<!-- project-sponsor:start -->\n<a id="project-sponsor"></a>\n\n#### ${pack.sponsorHeading} · [${pack.sponsorSupportCta}](https://telegram.me/CrazyKaomei)\n\n<table>\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="${sponsorUrlHtml}"><img src="${PAGES_ASSET_BASE}/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>\n<td>${pack.sponsorRenoiseHtml}</td>\n</tr>\n</table>\n\n<!-- project-sponsor:end -->\n\n---\n\n`
-    : "";
 
   let stationBlocks = "";
   for (let i = 0; i < stations.length; i++) {
@@ -187,24 +182,22 @@ ${pack.whyTable}
 
 ---
 
-${featuredBlock}${sponsorBlock}<a id="quick-start"></a>
+${featuredBlock}<a id="quick-start"></a>
 
 ${pack.quickHeading}
 
-${pack.quickIntro}
 
 ${pack.step1Title}
 
-${pack.step1Desc}
-
-\`\`\`text
-${pack.installPrompt}
-\`\`\`
-
-${pack.skillsShDesc}
-
 \`\`\`bash
-npx skills add doorlessai/explainer-video
+set -e
+git clone --no-checkout https://github.com/deqodegroup/explainer-video.git explainer-video
+cd explainer-video
+git checkout --detach refs/tags/deqode-v1
+git diff --quiet refs/tags/deqode-v1 HEAD -- core styles package.json package-lock.json requirements.txt
+export EXPLAINER_ROOT="$PWD"
+npm ci
+python -m pip install -r requirements.txt
 \`\`\`
 
 ${pack.step2Title}
@@ -225,14 +218,6 @@ ${pack.launchCreatePrompt}
 <summary><b>${pack.manualDetailsSummary}</b></summary>
 
 \`\`\`bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
-
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
-
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 

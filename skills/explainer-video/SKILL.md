@@ -16,13 +16,14 @@ Use neutral descriptive style labels in client work. Keep channel names and styl
 ## 5-Step Custom Production Workflow
 
 ### Step 1 · Resolve Engine Root, Pick Style & Aspect Ratio
-1. Use only the reviewed DEQODE checkout as `EXPLAINER_ROOT`. Never sync, pull, or update from upstream automatically. For a fresh install in an empty workspace use the pinned engine below. For existing installs verify `git rev-parse HEAD` against the pin and stop on mismatch. Keep this skill as the installation reference.
+1. Use only the DEQODE fork. Never sync, pull, or update from upstream automatically. For an existing checkout run `git diff --quiet refs/tags/deqode-v1 HEAD -- core styles package.json package-lock.json requirements.txt` from the repository root. Stop if the tag is missing or the comparison fails. Documentation-only commits are allowed. Review local engine edits separately before use. For a new installation use a fresh directory and a Python virtual environment.
 
 ```bash
 set -e
 git clone --no-checkout https://github.com/deqodegroup/explainer-video.git explainer-video
 cd explainer-video
-git checkout --detach c1ae8d496b1df97735478e79cf247a9d50b8a4dd
+git checkout --detach refs/tags/deqode-v1
+git diff --quiet refs/tags/deqode-v1 HEAD -- core styles package.json package-lock.json requirements.txt
 export EXPLAINER_ROOT="$PWD"
 npm ci
 python -m pip install -r requirements.txt
